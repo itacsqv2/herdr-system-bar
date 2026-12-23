@@ -1,0 +1,6 @@
+id = "christian.system-bar"
+name = "System bar"
+version = "0.1.0"
+min_herdr_version = "0.9.5"
+description = "CPU e RAM nella barra in basso di herdr"
+platforms = ["linux"]
