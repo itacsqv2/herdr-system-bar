@@ -3,7 +3,7 @@
 P=${PROC:-/proc}
 a=$(head -n 1 "$P/stat"); sleep "${SAMPLE:-0.5}"; b=$(head -n 1 "${PROC2:-$P}/stat")
 awk -v a="$a" -v b="$b" '
-function show(l, p) { return sprintf("%s %s %d%%", p >= 90 ? "🔴" : p >= 70 ? "🟡" : "🟢", l, p + 0.5) }
+function show(l, p) { return sprintf("%s %s %3d%%", p >= 90 ? "🔴" : p >= 70 ? "🟡" : "🟢", l, p + 0.5) }
 /^MemTotal:/ { t = $2 } /^MemAvailable:/ { f = $2 }
 END {
   split(a, x, " +"); split(b, y, " +")
@@ -12,5 +12,5 @@ END {
   cpu = d > 0 ? 100 * (d - idle) / d : 0
   if (cpu < 0) cpu = 0
   if (!t) exit 1
-  printf "%s  %s %.0f/%.0fG\n", show("CPU", cpu), show("RAM", 100 * (t - f) / t), (t - f) / 1048576, t / 1048576
+  printf "%s  %s %2.0f/%.0fG\n", show("CPU", cpu), show("RAM", 100 * (t - f) / t), (t - f) / 1048576, t / 1048576
 }' "$P/meminfo"
