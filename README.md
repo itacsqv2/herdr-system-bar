@@ -2,6 +2,11 @@
 
 CPU e RAM sempre visibili nella riga in basso di herdr. Solo Linux: legge `/proc` con `sh` e `awk`.
 
+```sh
+git clone https://github.com/itacsqv2/herdr-system-bar
+herdr plugin link "$PWD/herdr-system-bar"
+```
+
 In `~/.config/herdr/config.toml`, sezione `[ui]`, poi `herdr server reload-config`:
 
 ```toml
@@ -16,3 +21,5 @@ tab_bar_right = [
 - 🟢 sotto il 70%, 🟡 dal 70%, 🔴 dal 90%.
 
 Test: `sh test.sh`
+
+Accanto ci sta bene [herdr-claude-usage](https://github.com/itacsqv2/herdr-claude-usage), con i limiti di Claude e lo stato degli agenti.
