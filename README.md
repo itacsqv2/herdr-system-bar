@@ -23,3 +23,5 @@ tab_bar_right = [
 Test: `sh test.sh`
 
 Accanto ci sta bene [herdr-claude-usage](https://github.com/itacsqv2/herdr-claude-usage), con i limiti di Claude e lo stato degli agenti.
+
+Licenza: [MIT](LICENSE)
